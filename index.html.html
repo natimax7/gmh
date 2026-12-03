@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GMH Pharmacy Daily Report</title>
+<style>
+:root{--bg:#f3f7f6;--card:#fff;--ink:#16302b;--mut:#5b7570;--line:#d6e2df;--brand:#0f7a68;--bt:#fff;--ok:#1e7a46;--okb:#e3f4ea;--lo:#9a5b00;--lob:#fdf0d5;--out:#b3261e;--outb:#fde7e5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c19;--card:#172a26;--ink:#e6f2ef;--mut:#9db8b2;--line:#2b443e;--brand:#4cc9b0;--bt:#04241d;--ok:#6fd49a;--okb:#17382a;--lo:#f0b64d;--lob:#3b2f12;--out:#ff8f86;--outb:#44201d;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0px) 0 90px}
+.w{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:0}h2{font-size:15px;margin:14px 0 6px}.sub{color:var(--mut);font-size:13px;margin:2px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.ban{border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--line);background:var(--card)}
+.ban.ok{background:var(--okb);border-color:var(--ok)}.ban.out{background:var(--outb);border-color:var(--out)}
+.ban b{display:block}.ban.ok b{color:var(--ok)}.ban.out b{color:var(--out)}
+.hero{display:flex;align-items:center;gap:14px}.big{font-size:42px;font-weight:700;line-height:1}
+.t{font-size:13px;color:var(--mut)}.nm{font-weight:600}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.g3 div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;color:var(--mut)}
+.g3 b{display:block;font-size:22px;color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.lo{background:var(--lob);color:var(--lo)}.pill.out{background:var(--outb);color:var(--out)}
+.meta{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-top:5px;flex-wrap:wrap}.meta b{color:var(--ink)}
+label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
+input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input.low{border-color:var(--out)}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.ent{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center}
+.hd{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;font-size:12px;color:var(--mut);padding:0 12px 4px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:var(--brand);color:var(--bt);font:inherit;font-weight:700;margin-top:8px;text-align:center;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.msg{font-size:13px;color:var(--ok);min-height:18px;margin:6px 0}.msg.e{color:var(--out)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.cal div{aspect-ratio:1;border-radius:6px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.cal .y{background:var(--ok);color:#fff;font-weight:700}.cal .m{background:var(--outb);color:var(--out);font-weight:700}.cal .n{outline:2px solid var(--brand)}.cal .h{background:none;aspect-ratio:auto;font-size:11px}
+textarea{width:100%;height:170px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:12px/1.4 ui-monospace,monospace}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:600;padding:8px 2px;border-radius:8px}
+nav button.on{color:var(--brand);background:var(--bg)}
+.f5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}.f5 label{margin:0 0 2px;font-size:11px;text-align:center}.f5 input{padding:8px 2px;text-align:center}.f5 input.bal{background:var(--okb)}body.locked .w,body.locked nav{display:none}#lg{display:none;position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px}body.locked #lg{display:block}
+.lgw{max-width:420px;margin:0 auto}.lgw h1{font-size:22px;margin-bottom:4px}.un{display:grid;gap:8px;margin:6px 0 4px}.un button{padding:14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;text-align:left}.un button.on{border-color:var(--brand);background:var(--okb);color:var(--ok)}
+.yn{display:flex;gap:6px;margin-top:6px}.yn button{flex:1;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--mut);font:inherit;font-weight:700}.yn button.on.y{border-color:var(--ok);background:var(--okb);color:var(--ok)}.yn button.on.n{border-color:var(--out);background:var(--outb);color:var(--out)}
+.sbh{font-size:14px;font-weight:700;color:var(--brand);margin:16px 0 6px}.sbg{font-size:13px;color:var(--mut);margin:8px 0 0}.sbq{font-size:14px}.sbq+.yn{margin-bottom:4px}
+body.staff nav button[data-v=set]{display:none}nav button[data-v=sb]{display:none}body.sbfr nav button[data-v=sb]{display:block}body.sbfr nav button[data-v=home],body.sbfr nav button[data-v=count],body.sbfr nav button[data-v=send]{display:none}
+.dq{display:flex;gap:6px;margin-top:6px}.dq button{flex:1;padding:9px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700}.dq button.on{border-color:var(--brand);background:var(--okb);color:var(--ok)}.cal .y,.cal .m{cursor:pointer}
+.v{display:none}.v.on{display:block}
+#hs{margin-bottom:10px}body.staff #hs{display:none}#hs .card{padding:10px 12px}.hsr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.hsr:first-of-type{border-top:0}.hsr .t{font-size:12px}
+</style></head><body class="locked"><div id="lg"><div class="lgw"><h1>GMH Pharmacy Daily Report</h1><div class="sub">Gandhi Memorial Hospital. Log in to update your unit.</div>
+<label>Log in as</label><div class="un" id="lr"><button type="button" data-r="head">Head</button><button type="button" data-r="staff">Staff</button></div>
+<label>Which unit are you updating?</label><div class="un" id="lu"></div>
+<label for="ln">Your name</label><input id="ln" maxlength="30" autocomplete="off">
+<label for="lp">Password</label><input id="lp" type="password" value="" autocomplete="current-password"><div id="lp2w" style="display:none"><label for="lp2">Type the password again</label><input id="lp2" type="password" autocomplete="new-password"></div><div class="t" style="margin-top:6px">Staff: use your own name and your own password. First time? Type your name, tap Log in, then create your password.</div>
+<button class="btn" id="li">Log in</button><div class="msg e" id="lm" role="alert"></div></div></div>
+<div class="w">
+<h1>GMH Pharmacy Daily Report</h1>
+<div class="sub"><b id="who"></b> <span id="syn" class="t"></span> &middot; Gandhi Memorial Hospital &middot; <a href="#" id="lo">Log out</a></div>
+
+<div id="home" class="v on">
+<div id="hs"></div><div class="ban out" id="ban"><b id="bt"></b><span class="t" id="bd"></span><button class="btn" id="go">Start today’s count</button></div>
+<div class="card hero"><div class="big" id="pct">0%</div><div><div class="nm">Drugs counted</div><div class="t" id="pt"></div></div></div>
+<h2>All drugs</h2><div id="all"></div>
+<h2>Update history, last 30 days</h2><div class="t" style="margin:-2px 0 6px">Tap a day to open or edit that day’s saved report.</div>
+<div class="card"><div class="g3" style="margin-top:0"><div><b id="s1">0</b>Day streak</div><div><b id="s2">0</b>Counted</div><div><b id="s3">0</b>Missed</div></div><div class="cal" id="cal"></div></div>
+</div>
+
+<div id="count" class="v">
+<label for="dt">Count date</label><input type="date" id="dt"><div class="dq" data-t="dt"><button type="button" data-d="1">Yesterday</button><button type="button" data-d="0">Today</button></div>
+<label for="by">Your name</label><input id="by" maxlength="30" autocomplete="off">
+<div class="t" style="margin:8px 0">Begin is yesterday’s closing stock. Received, Transfer in and Out start at 0. On hand is worked out for you (Begin + Received + Transfer in − Out). You can edit Begin or On hand if the real count is different.</div>
+<div id="form"></div>
+<button class="btn" id="save">Save today’s count</button><div class="msg" id="sm"></div>
+</div>
+
+<div id="send" class="v">
+<div class="card"><div class="nm">Send report to the head</div><div class="t">Uses the latest saved count. Telegram opens with the report written. Pick the head’s chat and tap send.</div>
+<textarea id="prev" readonly aria-label="Report preview"></textarea>
+<button class="btn" id="ph">Send as photo</button>
+<img id="pi" alt="Report photo" style="display:none;width:100%;border-radius:10px;margin-top:8px;border:1px solid var(--line)">
+<a class="btn alt" id="tg" href="#" target="_blank" rel="noopener">Send on Telegram</a>
+<a class="btn alt" id="hc" href="#" target="_blank" rel="noopener" hidden>Open head’s chat</a>
+<button class="btn alt" id="cp">Copy report text</button><div class="msg" id="rm"></div></div>
+</div>
+
+<div id="sb" class="v">
+<div class="card"><label for="sbd">Date</label><input type="date" id="sbd"><div class="dq" data-t="sbd"><button type="button" data-d="1">Yesterday</button><button type="button" data-d="0">Today</button></div><div class="t" id="sbs" style="margin-top:6px"></div></div>
+<div id="sbf"></div>
+<div class="card"><label for="sbby">Checked by</label><input id="sbby" maxlength="40" autocomplete="off"><button class="btn" id="sbsv">Save checklist</button><div class="msg" id="sbm"></div></div>
+<div class="card"><div class="nm">Send report to the head</div><textarea id="sbt" readonly aria-label="SBFR report preview"></textarea><button class="btn" id="sbph">Send as photo</button><button class="btn alt" id="sbph2">Send detailed photos (all items)</button><div id="sbpi" style="display:none"></div><a class="btn alt" id="sbtg" href="#" target="_blank" rel="noopener">Send on Telegram</a><button class="btn alt" id="sbcp">Copy report text</button><div class="msg" id="sbr"></div></div>
+</div>
+<div id="set" class="v">
+<div class="card"><label for="hu">Head’s Telegram username (optional)</label><input id="hu" placeholder="Example: dr_head" maxlength="40" autocomplete="off"></div>
+<h2>Drug list</h2><div id="sform"></div>
+<button class="btn" id="ss">Save settings</button><div class="msg" id="sm2"></div>
+<h2>Monthly report</h2>
+<div class="card"><label for="mm">Month</label><input type="month" id="mm"><button class="btn" id="mx">Download Excel report</button><div class="msg" id="mxm"></div><div class="t" style="margin-top:6px">Includes every unit saved on this phone: stock per drug (Begin, Received, Transfer in, Out, Closing, daily on hand) and the SBFR checklist per day.</div></div>
+<h2>Head password</h2>
+<div class="card"><label for="cp0">Current head password</label><input id="cp0" type="password" autocomplete="off"><label for="cp1">New head password (at least 4 characters)</label><input id="cp1" type="password" autocomplete="off"><button class="btn alt" id="cpb">Change head password</button><div class="msg" id="pm"></div></div>
+<h2>Staff password</h2>
+<div class="card"><div class="nm">Staff accounts</div><div class="t">Each staff member creates their own password. If someone forgets it, tap Reset and they create a new one at login.</div><div id="ul"></div><div class="msg" id="spm"></div></div>
+<h2>Backup</h2>
+<div class="card"><div class="t">Copy your data to move it to another phone, or paste a backup here to restore.</div>
+<textarea id="bk" aria-label="Backup data"></textarea>
+<button class="btn alt" id="bc">Copy backup</button><button class="btn alt" id="br">Restore from pasted backup</button>
+<button class="btn alt" id="rs">Reset all data</button><div class="msg" id="bm"></div></div>
+</div>
+</div>
+<nav id="nav"><button data-v="home" class="on">Home</button><button data-v="sb">Checklist</button><button data-v="count">Count</button><button data-v="send">Send</button><button data-v="set">Setup</button></nav>
+<script>
+var KEY='gmh_top20_all_v1',UNITS=['Inpatient Pharmacy','Emergency Pharmacy','OR Pharmacy','Clinical Pharmacy SBFR'],SB='Clinical Pharmacy SBFR',DEF_PW='GMH2026',DEF_HPW='GMHHEAD2026',ROLE='',selR='',UN='',sel='',fails=0,lockT=0;
+function hp(s){s='gmh|'+s;var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return String(4294967296*(2097151&h2)+(h1>>>0))}
+var INPD=[['Morphine','amp',20],['Pethidine','amp',20],['Misoprostol 25 mcg','tab',100],['Misoprostol 200 mcg','tab',100],['MagSO4','vial',20],['Oxytocin 10 mg','vial',20],['Meropenem 1 gm','vial',20],['Vancomycin 1 gm','vial',20],['Ceftriaxone 1 gm','vial',20],['Ceftazidime 1 gm','vial',20],['Anti-D 300 mcg','vial',5],['Cefepime 1 gm','vial',20]].map(function(d){return{n:d[0],u:d[1],m:d[2]}});
+function cl(o){return JSON.parse(JSON.stringify(o))}
+function mig(){if(!S.ph)S.ph=hp(DEF_PW);if(!S.hph)S.hph=hp(DEF_HPW);if(!S.base)S.base=cl(S.drugs||[]);if(!S.U){S.U={};S.U[UNITS[0]]={counts:S.counts||{},saved:S.saved||{}}}delete S.counts;delete S.saved;
+ if(S.lm==='all29'){S.base=S.base.slice(0,INPD.length);S.lm='reg12'}
+ if(S.lm!=='reg12'){var kp=null,nm=function(l){return(l||[]).map(function(d){return d.n}).join('|')};UNITS.forEach(function(u){if(u===SB)return;var Uu=S.U[u];if(!Uu)return;var same=Uu.drugs&&nm(Uu.drugs)===nm(INPD);if(same&&!kp)kp=cl(Uu.drugs);if(!same&&Object.keys(Uu.counts||{}).length){Uu['archive_'+Date.now()]={drugs:cl(Uu.drugs||S.base),counts:Uu.counts,saved:Uu.saved};Uu.counts={};Uu.saved={}}delete Uu.drugs;delete Uu.archive});S.base=kp||cl(INPD);S.lm='reg12'}}
+function setUnit(u){UN=u;var Uu=S.U[u];if(!Uu)Uu=S.U[u]={counts:{},saved:{}};if(!Uu.sb)Uu.sb={};document.body.classList.toggle('sbfr',u===SB);S.counts=Uu.counts;S.saved=Uu.saved;S.drugs=S.base;document.getElementById('who').textContent=u+(ROLE?' · '+(ROLE==='head'?'Head':'Staff'):'')}
+function ser(){var o={};for(var k in S)if(k!=='counts'&&k!=='saved'&&k!=='drugs')o[k]=S[k];return JSON.stringify(o)}
+var DEF=[["Paracetamol 500 mg","tablet",2000],["Amoxicillin 500 mg","capsule",1500],["Ceftriaxone 1 g","vial",300],["Metronidazole 500 mg","tablet",1200],["Ciprofloxacin 500 mg","tablet",1000],["Gentamicin 80 mg","ampoule",250],["Oxytocin 10 IU","ampoule",200],["Magnesium sulfate 50%","ampoule",150],["Diazepam 10 mg","ampoule",100],["Adrenaline 1 mg","ampoule",100],["Dextrose 5% 500 ml","bottle",300],["Normal saline 0.9% 500 ml","bottle",500],["Ringer’s lactate 500 ml","bottle",400],["Omeprazole 20 mg","capsule",1000],["Ibuprofen 400 mg","tablet",1500],["Diclofenac 75 mg","ampoule",200],["Atropine 1 mg","ampoule",80],["Furosemide 20 mg","ampoule",100],["Artemether-lumefantrine","pack",300],["Tranexamic acid 500 mg","ampoule",120]];
+var S;function fresh(){return{drugs:DEF.map(function(d){return{n:d[0],u:d[1],m:d[2]}}),U:{},ph:hp(DEF_PW),lastUnit:'',by:'',head:''}}
+function load(){try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):fresh()}catch(e){S=fresh()}mig()}
+function persist(){var ok=false;try{localStorage.setItem(KEY,ser());ok=true}catch(e){}try{if(window.push)push()}catch(e){}return ok||!!window.DBR}
+function $(i){return document.getElementById(i)}
+function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function tm(t){return new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function dl(d){var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}
+function dates(){return Object.keys(S.counts).sort()}
+function latest(){var d=dates();return d.length?d[d.length-1]:null}
+function avgUse(i){var u=[];dates().forEach(function(d){var e=S.counts[d][i];if(e&&e.u!=null)u.push(e.u)});u=u.slice(-7);return u.length?u.reduce(function(a,b){return a+b},0)/u.length:null}
+function st(i,v){var d=S.drugs[i];if(v==null)return{k:'lo',l:'No count',days:null};var a=avgUse(i),days=a>0?v/a:null;
+ if(v<=0)return{k:'out',l:'Stock-out',days:0};if(v<d.m||(days!=null&&days<7))return{k:'lo',l:'Low',days:days};return{k:'ok',l:'Adequate',days:days}}
+function card(i,e,s){var d=S.drugs[i];return '<div class="card"><div class="row"><div><div class="nm">'+esc(d.n)+'</div><div class="t">'+esc(d.u)+'</div></div></div><div class="meta"><span>On hand <b>'+(e?e.v:'none')+'</b></span><span>Minimum <b>'+d.m+'</b></span><span>Days left <b>'+(s.days==null?'no data':s.days.toFixed(1))+'</b></span></div></div>'}
+function home(){var ld=latest(),td=iso(new Date()),c={ok:0,lo:0,out:0},rows=S.drugs.map(function(d,i){var e=ld?S.counts[ld][i]:null,s=st(i,e?e.v:null);if(e)c[s.k]++;return{i:i,e:e,s:s}}),n=c.ok+c.lo+c.out,av=n?Math.round((c.ok+c.lo)/n*100):0;
+ $('pct').textContent=n;$('pct').style.color='var(--ink)';
+ $('pt').textContent=ld?('Count of '+dl(ld)+(S.by?', by '+S.by:'')):'No count yet';
+ var b=$('ban'),sv=S.saved[td];
+ if(sv){b.className='ban ok';$('bt').textContent='Updated today at '+tm(sv);$('bd').textContent=S.by?'By '+S.by:'';$('go').style.display='none'}
+ else{b.className='ban out';$('bt').textContent='Not counted yet today';$('bd').textContent=ld?'Last update: '+dl(ld):'Start your first count.';$('go').style.display='block'}
+ $('all').innerHTML=rows.map(function(x){return card(x.i,x.e,x.s)}).join('');
+ var first=Object.keys(S.saved).sort()[0],cells='<div class="h">M</div><div class="h">T</div><div class="h">W</div><div class="h">T</div><div class="h">F</div><div class="h">S</div><div class="h">S</div>',up=0,mi=0,ar=[];
+ for(var k=29;k>=0;k--){var d=new Date();d.setDate(d.getDate()-k);ar.push(d)}
+ for(var j=0;j<(ar[0].getDay()+6)%7;j++)cells+='<div class="h"></div>';
+ ar.forEach(function(d){var s=iso(d),c2='';if(S.saved[s]){c2='y';up++}else if(first&&s>first&&s<td){c2='m';mi++}if(s===td)c2+=' n';cells+='<div class="'+c2+'" data-dt="'+s+'">'+d.getDate()+'</div>'});
+ $('cal').innerHTML=cells;$('s2').textContent=up;$('s3').textContent=mi;
+ var sk=0,x=new Date();if(!S.saved[iso(x)])x.setDate(x.getDate()-1);while(S.saved[iso(x)]){sk++;x.setDate(x.getDate()-1)}$('s1').textContent=sk;report();if(window.hstat)hstat()}
+function prevV(i,dt){var ds=dates().filter(function(d){return d<dt});if(!ds.length)return 0;var e=S.counts[ds[ds.length-1]][i];return e&&e.v!=null?e.v:0}
+function el(i,k){return document.querySelector('input[data-i="'+i+'"][data-k="'+k+'"]')}
+function num(i,k){var e=el(i,k),x=e.value===''?null:parseFloat(e.value);return(x==null||isNaN(x)||x<0)?null:x}
+function nz(i,k){var x=num(i,k);return x==null?0:x}
+function recalc(i){var dt=$('dt').value,b=el(i,'b'),v=el(i,'v');if(!b.dataset.man)b.value=prevV(i,dt);if(!v.dataset.man)v.value=nz(i,'b')+nz(i,'r')+nz(i,'t')-nz(i,'u')}
+function form(){var dt=$('dt').value,cur=S.counts[dt]||{};
+ var F=[['b','Begin'],['r','Received'],['t','Transfer in'],['u','Out'],['v','On hand']];
+ $('form').innerHTML=S.drugs.map(function(d,i){var e=cur[i]||{};return '<div class="card"><div class="nm">'+esc(d.n)+'</div><div class="t">'+esc(d.u)+', min '+d.m+'</div><div class="f5">'+F.map(function(f){var val=e[f[0]];if(val==null&&(f[0]==='r'||f[0]==='t'||f[0]==='u'))val=0;return '<div><label>'+f[1]+'</label><input type="number" min="0" inputmode="numeric" data-i="'+i+'" data-k="'+f[0]+'" value="'+(val==null?'':val)+'"'+(f[0]==='b'||f[0]==='v'?' class="bal"':'')+' aria-label="'+esc(d.n)+' '+f[1]+'"></div>'}).join('')+'</div></div>'}).join('');
+ S.drugs.forEach(function(d,i){var e=cur[i];if(e){if(e.b!=null&&e.b!==prevV(i,dt))el(i,'b').dataset.man='1';var auto=(e.b!=null?e.b:prevV(i,dt))+(e.r||0)+(e.t||0)-(e.u||0);if(e.v!==auto)el(i,'v').dataset.man='1'}recalc(i)});flag()}
+function flag(){}
+function fin(e){var t=e.target,i=t.dataset.i,k=t.dataset.k;if(i==null)return;if(k==='b'||k==='v'){if(t.value==='')delete t.dataset.man;else t.dataset.man='1'}recalc(+i);flag()}
+function save(){var dt=$('dt').value;if(!dt){say('sm','Choose a date first.',1);return}
+ var rec={};S.drugs.forEach(function(d,i){recalc(i);rec[i]={b:nz(i,'b'),r:nz(i,'r'),t:nz(i,'t'),u:nz(i,'u'),v:nz(i,'v')}});
+ S.by=$('by').value.trim();S.counts[dt]=rec;S.saved[dt]=Date.now();S.U[UN].by=S.by;
+ var ok=persist();say('sm',ok?('Saved '+S.drugs.length+' drugs for '+dl(dt)+'.'):'Could not save on this device. Data is kept only until you close the page.',!ok);home();show('home')}
+function say(id,t,bad){var m=$(id);m.className='msg'+(bad?' e':'');m.textContent=t}
+function report(){var ld=latest(),t,hu=(S.head||'').replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'');
+ if(!ld){t='No count saved yet.'}else{var cn=0;S.drugs.forEach(function(d,i){if(S.counts[ld][i])cn++});
+  t='GMH Pharmacy Daily Report\nUnit: '+UN+'\nDate: '+ld+'\nBy: '+(S.by||'Unnamed')+'\nCounted: '+cn+' of '+S.drugs.length+'\n\nALL DRUGS (Begin | Received | Transfer in | Out | On hand)\n';
+  S.drugs.forEach(function(d,i){var e=S.counts[ld][i];t+=d.n+': '+(e?[e.b!=null?e.b:'-',e.r||0,e.t||0,e.u||0,e.v].join(' | '):'not counted')+'\n'})}
+ $('prev').value=t;$('tg').href='https://t.me/share/url?url='+encodeURIComponent('GMH Pharmacy Daily Report')+'&text='+encodeURIComponent(t);
+ $('hc').hidden=!hu;if(hu)$('hc').href='https://t.me/'+hu}
+function sform(){$('hu').value=S.head||'';$('sform').innerHTML=S.drugs.map(function(d,i){return '<div class="card"><label>Drug name</label><input data-s="n" data-i="'+i+'" value="'+esc(d.n)+'"><div style="display:grid;grid-template-columns:2fr 1fr;gap:8px"><div><label>Unit</label><input data-s="u" data-i="'+i+'" value="'+esc(d.u)+'"></div><div><label>Minimum</label><input type="number" data-s="m" data-i="'+i+'" value="'+d.m+'"></div></div></div>'}).join('')}
+function sset(){S.head=$('hu').value.trim();S.drugs.forEach(function(d,i){var g=function(k){return document.querySelector('input[data-s="'+k+'"][data-i="'+i+'"]').value},m=parseFloat(g('m'));d.n=g('n').trim()||d.n;d.u=g('u').trim()||d.u;if(!isNaN(m))d.m=m});
+ say('sm2',persist()?'Settings saved.':'Could not save on this device.');home();form()}
+function show(v){if(v==='set'&&ROLE!=='head')v=(UN===SB?'sb':'home');document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id===v)});document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});window.scrollTo(0,0);if(window.qmark)qmark()}
+document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){if(b.dataset.v==='set')$('bk').value='';show(b.dataset.v)}});
+$('go').onclick=function(){show('count')};$('save').onclick=save;$('ss').onclick=sset;
+$('dt').onchange=form;$('form').addEventListener('input',fin);
+$('cp').onclick=function(){var ta=$('prev');ta.select();try{navigator.clipboard.writeText(ta.value).then(function(){say('rm','Report copied.')},function(){say('rm','Select the text and copy it.',1)})}catch(e){say('rm','Select the text and copy it.',1)}};
+$('tg').onclick=function(e){if(!latest()){e.preventDefault();say('rm','Save a count first.',1)}};
+$('bc').onclick=function(){var ta=$('bk');ta.value=ser();ta.select();try{navigator.clipboard.writeText(ta.value).then(function(){say('bm','Backup copied.')},function(){say('bm','Select the text and copy it.',1)})}catch(e){say('bm','Select the text and copy it.',1)}};
+$('br').onclick=function(){try{var o=JSON.parse($('bk').value);if(!o||(!Array.isArray(o.drugs)&&!Array.isArray(o.base))||(!o.counts&&!o.U))throw 0;S=o;mig();setUnit(UN);persist();sform();form();home();say('bm','Backup restored.')}catch(e){say('bm','That is not a valid backup. Paste the full text and try again.',1)}};
+var arm=false;$('rs').onclick=function(){if(!arm){arm=true;this.textContent='Tap again to erase everything';setTimeout(function(){arm=false;$('rs').textContent='Reset all data'},4000);return}arm=false;this.textContent='Reset all data';var pw=S.ph,hpw=S.hph;S=fresh();S.ph=pw;S.hph=hpw;mig();setUnit(UN);persist();sform();form();home();say('bm','All data erased.')};
+
+function photo(cb){var ld=latest();if(!ld){say('rm','Save a count first.',1);return}
+ var W=1080,R=64,T=240,H=T+S.drugs.length*R+80,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),F='system-ui,sans-serif';
+ x.fillStyle='#f3f7f6';x.fillRect(0,0,W,H);x.fillStyle='#0f7a68';x.fillRect(0,0,W,150);
+ x.fillStyle='#fff';x.font='bold 46px '+F;x.fillText(UN,48,70);x.font='30px '+F;x.fillText('Gandhi Memorial Hospital  |  '+dl(ld)+(S.by?'  |  '+S.by:''),48,118);
+ var cx=[600,716,832,934,1032],hd=['Begin','Received','Transfer in','Out','On hand'];
+ x.fillStyle='#16302b';x.fillRect(0,170,W,60);x.fillStyle='#fff';x.font='bold 26px '+F;x.textAlign='right';hd.forEach(function(h,i){x.fillText(h,cx[i],210)});x.textAlign='left';x.fillText('Drug',48,210);
+ S.drugs.forEach(function(d,i){var y=T+i*R,e=S.counts[ld][i];x.fillStyle=i%2?'#fff':'#eef4f2';x.fillRect(0,y,W,R);x.fillStyle='#16302b';x.font='30px '+F;x.fillText(d.n,48,y+42);
+  var v=e?[e.b!=null?e.b:'-',e.r||0,e.t||0,e.u||0,e.v]:['-','-','-','-','-'];x.textAlign='right';v.forEach(function(q,k){x.font=(k===4?'bold ':'')+'30px '+F;x.fillText(String(q),cx[k],y+42)});x.textAlign='left'});
+ x.fillStyle='#5b7570';x.font='24px '+F;x.fillText('GMH Pharmacy Daily Report',48,H-30);
+ c.toBlob(cb,'image/png')}
+$('ph').onclick=function(){photo(function(b){if(!b){say('rm','Could not make the photo.',1);return}
+ var f=new File([b],'GMH-Pharmacy-Daily-Report-'+latest()+'.png',{type:'image/png'}),u=URL.createObjectURL(b),im=$('pi');im.src=u;im.style.display='block';
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'GMH Pharmacy Daily Report'}).then(function(){say('rm','Shared.')},function(e){if(e&&e.name!=='AbortError')say('rm','Share failed. Press and hold the picture to save it.',1)})}
+ else{var a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();say('rm','Photo saved. Open Telegram and attach it. Or press and hold the picture to save.')}})};
+load();setUnit(UNITS.indexOf(S.lastUnit)>=0?S.lastUnit:UNITS[0]);$('dt').value=iso(new Date());$('by').value=S.by||'';sform();form();home();
+
+function lm(t){$('lm').textContent=t}
+function pwDef(){return ''}
+function showNew(b){$('lp2w').style.display=b?'block':'none';$('li').textContent=b?'Create password and log in':'Log in'}
+function roles(){$('lr').innerHTML=[['head','Head'],['staff','Staff']].map(function(r){return '<button type="button" data-r="'+r[0]+'"'+(r[0]===selR?' class="on"':'')+'>'+r[1]+'</button>'}).join('')}
+$('lr').onclick=function(e){var r=e.target.getAttribute&&e.target.getAttribute('data-r');if(r){selR=r;roles();$('lp').value=pwDef();lm('')}};
+function units(){$('lu').innerHTML=UNITS.map(function(u){return '<button type="button" data-u="'+u+'"'+(u===sel?' class="on"':'')+'>'+u+'</button>'}).join('')}
+$('lu').onclick=function(e){var u=e.target.getAttribute&&e.target.getAttribute('data-u');if(u){sel=u;units();lm('')}};
+function login(){if(!selR){lm('Choose Head or Staff first.');return}if(!sel){lm('Choose your unit first.');return}
+ if(Date.now()<lockT){lm('Too many wrong tries. Wait 30 seconds.');return}
+ var bad=function(){fails++;if(fails>=5){lockT=Date.now()+30000;fails=0}lm('Wrong password.')},nm0=($('ln').value||'').trim(),uk=nm0.toLowerCase();
+ if(selR==='staff'){if(!nm0){lm('Type your name first.');return}
+  if(FB_URL.indexOf('http')===0&&!window._pd){lm('Connecting... wait a few seconds and tap Log in again.');return}
+  if(!S.users)S.users={};
+  if(!S.users[uk]){if($('lp2w').style.display!=='block'){showNew(true);lm('First time? Choose your password and type it again.');return}
+   var a1=$('lp').value;if(a1.length<4){lm('Use at least 4 characters.');return}if(a1!==$('lp2').value){lm('The two passwords do not match.');return}
+   S.users[uk]=hp(a1)}
+  else if(S.users[uk]!==hp($('lp').value)){bad();return}}
+ else{if(hp($('lp').value)!==S.hph){bad();return}}
+ showNew(false);$('lp2').value='';
+ fails=0;ROLE=selR;S.lastRole=ROLE;document.body.classList.toggle('staff',ROLE!=='head');S.lastUnit=sel;S.by=$('ln').value.trim()||S.by;setUnit(sel);persist();$('by').value=S.by;$('lp').value=pwDef();lm('');
+ document.body.classList.remove('locked');$('dt').value=iso(new Date());sform();form();home();if(UN===SB){$('sbd').value=iso(new Date());sbLoad();show('sb')}else show('home')}
+$('ln').oninput=function(){showNew(false)};$('li').onclick=login;$('lp').onkeydown=function(e){if(e.key==='Enter')login()};
+$('lo').onclick=function(e){e.preventDefault();ROLE='';document.body.classList.add('staff');$('lp').value=pwDef();sel=UN;roles();units();$('ln').value=S.by||'';document.body.classList.add('locked');window.scrollTo(0,0)};
+$('cpb').onclick=function(){if(ROLE!=='head')return;if(hp($('cp0').value)!==S.hph){say('pm','Current head password is wrong.',1);return}var n=$('cp1').value;if(n.length<4){say('pm','Use at least 4 characters.',1);return}S.hph=hp(n);persist();$('cp0').value='';$('cp1').value='';say('pm','Head password changed on this phone.')};
+
+selR=S.lastRole||'staff';document.body.classList.add('staff');$('lp').value=pwDef();roles();sel=S.lastUnit&&UNITS.indexOf(S.lastUnit)>=0?S.lastUnit:'';units();$('ln').value=S.by||'';
+
+var SBS=[{t:'Observation',i:[['o1','Attendance of all assigned pharmacists'],['o2','Cleanliness of the pharmacy'],['o3','Storage condition of fridge items'],['o4','Narcotic and psychotropic drugs kept in a separate and secured cabinet'],['o5','Labelling materials available at the pharmacies'],['o6','Availability of all emergency drugs',['ER','L/w','M3','M2','NICU','PNC']]]},
+{t:'Document review',i:[['d1','Updated bin card of prioritized drugs and supplies at OPD pharmacy'],['d2','Updated bin card of prioritized drugs and supplies at Emergency pharmacy'],['d3','Updated bin card of prioritized anaesthesia drugs and supplies at OR pharmacy'],['d4','Properly filled APTS registers at dispensaries'],['d5','Narcotic and psychotropic prescriptions properly registered on a separate register'],['d6','Completeness of prescriptions (check 5 prescriptions) of dispensed drugs'],['d7','Prescription audit performed for prioritized drugs and supplies at OPD pharmacy'],['d8','Prescription audit performed for prioritized drugs and supplies at emergency pharmacy'],['d9','Prescription audit performed for prioritized anaesthesia drugs and supplies at OR pharmacy'],['d10','Irrational drug use documented or reported based on the daily audit finding'],['d11','DTP recorded and documented (at dispensaries)'],['d12','Participated in MDT round (clinical pharmacy)',['M3','M2','NICU','PNC']]]},
+{t:'Client interview',i:[['c1','Got all medications prescribed (5 clients)'],['c2','Information given on how to take the medication (if self-administered)'],['c3','Label handed out (if self-administered)']]},
+{t:'Chart review',i:[['r1','Patient medication profile sheet attached and appropriately filled (3 charts from each ward)'],['r2','Progress note form attached and appropriately filled'],['r3','Medication reconciliation form attached and appropriately filled'],['r4','DTP recorded and intervention made']]}],
+SBN=[['Chart review: patients',[['pa','New patients admitted to ward with medication'],['ps','Total patients who got clinical pharmacy service']]],['Totals',[['p1','Total OPD prescriptions'],['p2','Total ER prescriptions'],['p3','Total OR prescriptions'],['p4','Total MgSO4 dispensed'],['p5','Total Anti-D dispensed']]],['DTP found',[['t1','Needs additional drug therapy'],['t2','Unnecessary drug therapy'],['t3','Ineffective drug'],['t4','Adverse drug reaction'],['t5','Dosage too high'],['t6','Dose too low'],['t7','Noncompliance']]]],
+sbc={y:{},n:{},rm:{}};
+function sbRows(){var r=[];SBS.forEach(function(sc){sc.i.forEach(function(q){if(q[2])q[2].forEach(function(x){r.push([q[0]+'_'+x,q[1]+' - '+x])});else r.push([q[0],q[1]])})});return r}
+function ynH(k){var v=sbc.y[k]?1:0;return '<div class="yn" data-k="'+k+'"><button type="button" data-a="1" class="y'+(v?' on':'')+'">Yes (1)</button><button type="button" data-a="0" class="n'+(v?'':' on')+'">No (0)</button></div>'}
+function sbRender(){var h='';SBS.forEach(function(sc,si){h+='<div class="sbh">'+sc.t+'</div><div class="card">';sc.i.forEach(function(q){if(q[2]){h+='<div class="sbq">'+esc(q[1])+'</div>';q[2].forEach(function(x){h+='<div class="sbg">'+esc(x)+'</div>'+ynH(q[0]+'_'+x)})}else h+='<div class="sbq" style="margin-top:10px">'+esc(q[1])+'</div>'+ynH(q[0])});h+='<label>Remark</label><input data-r="'+si+'" maxlength="120" value="'+esc(sbc.rm[si]||'')+'"></div>'});
+ SBN.forEach(function(g){h+='<div class="sbh">'+g[0]+'</div><div class="card">'+g[1].map(function(q){return '<label>'+esc(q[1])+'</label><input type="number" min="0" inputmode="numeric" data-n="'+q[0]+'" value="'+(sbc.n[q[0]]||0)+'">'}).join('')+'</div>'});
+ $('sbf').innerHTML=h;sbSum()}
+function sbSum(){var r=sbRows(),y=r.filter(function(x){return sbc.y[x[0]]}).length;$('sbs').textContent='Yes: '+y+' of '+r.length;sbText()}
+function sbText(){var r=sbRows(),no=r.filter(function(x){return!sbc.y[x[0]]}),y=r.length-no.length,t='GMH Pharmacy Daily Report\nClinical Pharmacy SBFR\nDate: '+$('sbd').value+'\nChecked by: '+($('sbby').value.trim()||'Unnamed')+'\nYes: '+y+' of '+r.length+'\n\nNEED IMPROVEMENT ('+no.length+'):\n'+(no.length?no.map(function(x){return '- '+x[1]}).join('\n'):'none')+'\n';
+ SBN.forEach(function(g){t+='\n'+g[0].toUpperCase()+'\n'+g[1].map(function(q){return q[1]+': '+(sbc.n[q[0]]||0)}).join('\n')+'\n'});
+ var rm=[];SBS.forEach(function(sc,si){if(sbc.rm[si])rm.push(sc.t+': '+sbc.rm[si])});if(rm.length)t+='\nREMARKS\n'+rm.join('\n')+'\n';
+ var hu=(S.head||'').replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'');$('sbt').value=t;$('sbtg').href='https://t.me/share/url?url='+encodeURIComponent('GMH Pharmacy Daily Report')+'&text='+encodeURIComponent(t)}
+function sbDef(){var y={};sbRows().forEach(function(r){y[r[0]]=1});return{y:y,n:{},rm:{}}}
+function sbLoad(){var dt=$('sbd').value,rec=S.U[UN].sb[dt];sbc=rec?{y:JSON.parse(JSON.stringify(rec.y||{})),n:JSON.parse(JSON.stringify(rec.n||{})),rm:JSON.parse(JSON.stringify(rec.rm||{}))}:sbDef();$('sbby').value=(rec&&rec.by)||S.by||'';sbRender()}
+$('sbd').onchange=sbLoad;
+function qd(n){var d=new Date();d.setDate(d.getDate()-n);return iso(d)}
+function qmark(){document.querySelectorAll('.dq').forEach(function(w){var v=$(w.getAttribute('data-t')).value;w.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',v===qd(+b.getAttribute('data-d')))})})}
+document.querySelectorAll('.dq').forEach(function(w){w.onclick=function(e){var n=e.target.getAttribute&&e.target.getAttribute('data-d');if(n==null)return;var id=w.getAttribute('data-t');$(id).value=qd(+n);if(id==='dt')form();else sbLoad();qmark()}});
+['dt','sbd'].forEach(function(id){$(id).addEventListener('change',qmark)});
+$('cal').onclick=function(e){var d=e.target.getAttribute&&e.target.getAttribute('data-dt');if(!d||!(S.saved[d]||(UN===SB&&S.U[UN].sb[d])))return;if(UN===SB){$('sbd').value=d;sbLoad();show('sb')}else{$('dt').value=d;form();show('count')}qmark()};
+$('sbby').oninput=sbText;
+$('sbf').addEventListener('click',function(e){var b=e.target,w=b.parentNode;if(b.tagName==='BUTTON'&&w&&w.className==='yn'){var k=w.getAttribute('data-k'),v=b.getAttribute('data-a')==='1';sbc.y[k]=v?1:0;w.firstChild.classList.toggle('on',v);w.lastChild.classList.toggle('on',!v);sbSum()}});
+$('sbf').addEventListener('input',function(e){var t=e.target,n=t.getAttribute('data-n'),r=t.getAttribute('data-r');if(n){var x=parseFloat(t.value);sbc.n[n]=(isNaN(x)||x<0)?0:x}else if(r!=null)sbc.rm[r]=t.value;sbText()});
+$('sbsv').onclick=function(){var dt=$('sbd').value;if(!dt){say('sbm','Choose a date first.',1);return}var by=$('sbby').value.trim();S.by=by||S.by;S.U[UN].sb[dt]={y:sbc.y,n:sbc.n,rm:sbc.rm,by:by};S.U[UN].by=S.by;S.U[UN].sbt=Date.now();var ok=persist();say('sbm',ok?'Saved checklist for '+dl(dt)+'.':'Could not save on this device.',!ok)};
+$('sbcp').onclick=function(){var ta=$('sbt');ta.select();try{navigator.clipboard.writeText(ta.value).then(function(){say('sbr','Report copied.')},function(){say('sbr','Select the text and copy it.',1)})}catch(e){say('sbr','Select the text and copy it.',1)}};
+
+function sbWrap(x,t,w){var wd=String(t).split(' '),l='',o=[];wd.forEach(function(a){var m=l?l+' '+a:a;if(x.measureText(m).width>w&&l){o.push(l);l=a}else l=m});o.push(l);return o}
+function sbBlocks(x,W){var F='system-ui,sans-serif',B=[],all=sbRows(),yes=all.filter(function(r){return sbc.y[r[0]]}).length,z=0;
+ B.push({h:140,d:function(c,y){c.fillStyle='#e3f4ea';c.fillRect(48,y+20,300,100);c.fillStyle='#1e7a46';c.font='bold 48px '+F;c.fillText(yes+' Yes',72,y+86);c.fillStyle='#fde7e5';c.fillRect(372,y+20,300,100);c.fillStyle='#b3261e';c.fillText((all.length-yes)+' No',396,y+86);c.fillStyle='#5b7570';c.font='30px '+F;c.fillText('of '+all.length+' items',700,y+84)}});
+ function head(t){B.push({h:68,keep:1,d:function(c,y){c.fillStyle='#0f7a68';c.fillRect(0,y,W,68);c.fillStyle='#fff';c.font='bold 34px '+F;c.fillText(t,48,y+46)}})}
+ function row(t,v,ind,chip){var f=(chip?'':'bold ')+'32px '+F;x.font=f;var L=sbWrap(x,t,chip?(W-96-190-ind):(W-96)),h=Math.max(L.length*42+26,80),zz=z++;
+  B.push({h:h,keep:!chip,d:function(c,y){c.fillStyle=zz%2?'#fff':'#eef4f2';c.fillRect(0,y,W,h);c.fillStyle='#16302b';c.font=f;L.forEach(function(l,i){c.fillText(l,48+ind,y+47+i*42)});if(chip){var on=!!v,cy=y+(h-56)/2;c.fillStyle=on?'#e3f4ea':'#fde7e5';c.fillRect(W-218,cy,170,56);c.fillStyle=on?'#1e7a46':'#b3261e';c.font='bold 30px '+F;c.textAlign='center';c.fillText(on?'Yes (1)':'No (0)',W-133,cy+39);c.textAlign='left'}}})}
+ SBS.forEach(function(sc,si){head(sc.t);sc.i.forEach(function(q){if(q[2]){row(q[1],0,0,false);q[2].forEach(function(k){row(k,sbc.y[q[0]+'_'+k],40,true)})}else row(q[1],sbc.y[q[0]],0,true)});
+  if(sbc.rm[si]){x.font='italic 30px '+F;var L=sbWrap(x,'Remark: '+sbc.rm[si],W-96),h=L.length*40+26;B.push({h:h,d:function(c,y){c.fillStyle='#fdf0d5';c.fillRect(0,y,W,h);c.fillStyle='#9a5b00';c.font='italic 30px '+F;L.forEach(function(l,i){c.fillText(l,48,y+42+i*40)})}})}});
+ SBN.forEach(function(g){head(g[0]);g[1].forEach(function(q){x.font='32px '+F;var L=sbWrap(x,q[1],W-96-170),h=Math.max(L.length*42+26,80),zz=z++,val=String(sbc.n[q[0]]||0);B.push({h:h,d:function(c,y){c.fillStyle=zz%2?'#fff':'#eef4f2';c.fillRect(0,y,W,h);c.fillStyle='#16302b';c.font='32px '+F;L.forEach(function(l,i){c.fillText(l,48,y+47+i*42)});c.font='bold 36px '+F;c.textAlign='right';c.fillText(val,W-48,y+48);c.textAlign='left'}})})});
+ return B}
+function sbPhoto(cb){var W=1080,MX=1280,HD=116,m=document.createElement('canvas').getContext('2d'),B=sbBlocks(m,W),pg=[],cur=[],y=HD;
+ for(var i=0;i<B.length;i++){var need=B[i].h,j=i;while(B[j].keep&&B[j+1]){j++;need+=B[j].h}if(y+need>MX&&cur.length){pg.push(cur);cur=[];y=HD}cur.push(B[i]);y+=B[i].h}if(cur.length)pg.push(cur);
+ var out=[],left=pg.length,F='system-ui,sans-serif',dt=$('sbd').value,by=$('sbby').value.trim()||'Unnamed';
+ pg.forEach(function(bl,pi){var H=HD+bl.reduce(function(a,b){return a+b.h},0)+10,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.fillStyle='#f3f7f6';x.fillRect(0,0,W,H);x.fillStyle='#0f7a68';x.fillRect(0,0,W,HD);x.fillStyle='#fff';x.font='bold 42px '+F;x.fillText('Clinical Pharmacy SBFR',48,56);x.textAlign='right';x.font='bold 32px '+F;x.fillText((pi+1)+' / '+pg.length,W-48,56);x.textAlign='left';x.font='28px '+F;x.fillText('GMH  |  '+dl(dt)+'  |  Checked by: '+by,48,98);
+  var yy=HD;bl.forEach(function(b){b.d(x,yy);yy+=b.h});c.toBlob(function(b){out[pi]=b;if(--left===0)cb(out)},'image/png')})}
+var sbF=[];
+function sbMake(cb,full){if(!$('sbd').value){say('sbr','Choose a date first.',1);return}(full?sbPhoto:sbOne)(function(bs){var dt=$('sbd').value,im=$('sbpi');sbF=bs.map(function(b,i){return new File([b],'GMH-Pharmacy-SBFR-'+dt+(full?'-p'+(i+1):'-summary')+'.png',{type:'image/png'})});
+ (im.dataset.u||'').split(' ').forEach(function(u){if(u)URL.revokeObjectURL(u)});var us=sbF.map(function(f){return URL.createObjectURL(f)});im.dataset.u=us.join(' ');im.innerHTML=us.map(function(u){return '<img alt="SBFR report page" src="'+u+'" style="display:block;width:100%;border-radius:10px;margin-top:8px;border:1px solid var(--line)">'}).join('');im.style.display='block';if(cb)cb(sbF)})}
+function sbSend(full){sbMake(function(fs){var hu=(S.head||'').replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'');
+ if(navigator.canShare&&navigator.canShare({files:fs})){navigator.share({files:fs,title:'GMH Pharmacy Daily Report'}).then(function(){say('sbr','Shared.')},function(e){if(e&&e.name!=='AbortError')say('sbr','Share failed. Press and hold each picture to save it, then attach them in Telegram.',1)});return}
+ sbDl(fs);say('sbr',(fs.length>1?fs.length+' photos':'Photo')+' saved to your phone. Telegram is opening. Attach it in the chat.');window.open(hu?'https://t.me/'+hu:'https://t.me/','_blank')},full)}
+function sbDl(fs){var us=$('sbpi').dataset.u.split(' ');fs.forEach(function(f,i){setTimeout(function(){var a=document.createElement('a');a.href=us[i];a.download=f.name;document.body.appendChild(a);a.click();a.remove()},i*400)})}
+$('sbph').onclick=function(){sbSend(false)};$('sbph2').onclick=function(){sbSend(true)};$('sbph').textContent='Send one-page photo on Telegram';$('sbtg').textContent='Send text on Telegram';
+var _sv=$('sbsv').onclick;$('sbsv').onclick=function(){_sv();sbMake(function(){say('sbr','Photo is ready. Tap “Send photo on Telegram”.')})};
+
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function xc(n){var t='';n++;while(n>0){var m=(n-1)%26;t=String.fromCharCode(65+m)+t;n=Math.floor((n-1)/26)}return t}
+function xe(v){return String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function xcell(c,r,k){if(c===null||c===undefined||c==='')return '';var o=(typeof c==='object')?c:{v:c},a=xc(k)+r,st=o.s?' s="'+o.s+'"':'';
+ if(o.f)return '<c r="'+a+'"'+st+(typeof o.v==='string'?' t="str"':'')+'><f>'+xe(o.f)+'</f><v>'+xe(o.v==null?0:o.v)+'</v></c>';
+ if(typeof o.v==='number')return '<c r="'+a+'"'+st+'><v>'+o.v+'</v></c>';
+ return '<c r="'+a+'"'+st+' t="inlineStr"><is><t xml:space="preserve">'+xe(o.v)+'</t></is></c>'}
+function xsheet(sh){var x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"'+(sh.fx?'':' tabSelected="0"')+'>'+(sh.fx?'<pane xSplit="'+sh.fx+'" ySplit="'+sh.fy+'" topLeftCell="'+xc(sh.fx)+(sh.fy+1)+'" activePane="bottomRight" state="frozen"/>':'')+'</sheetView></sheetViews><cols>'+sh.w.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join('')+'</cols><sheetData>';
+ sh.rows.forEach(function(r,i){x+='<row r="'+(i+1)+'">'+r.map(function(c,k){return xcell(c,i+1,k)}).join('')+'</row>'});return x+'</sheetData></worksheet>'}
+var CT=null;function crc(u){if(!CT){CT=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CT[n]=c>>>0}}var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(files){var te=new TextEncoder(),parts=[],cd=[],off=0;files.forEach(function(f){var nm=te.encode(f[0]),d=te.encode(f[1]),cr=crc(d),h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,cr,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);parts.push(new Uint8Array(h.buffer),nm,d);
+ var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(14,0x21,true);c.setUint32(16,cr,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length});
+ var cs=0;cd.forEach(function(b){cs+=b.length});var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ var all=parts.concat(cd,[new Uint8Array(e.buffer)]),n=0;all.forEach(function(b){n+=b.length});var o=new Uint8Array(n),p=0;all.forEach(function(b){o.set(b,p);p+=b.length});return o}
+var XST='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F7A68"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDE7E5"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3F4EA"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDF0D5"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="5" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center"/></xf><xf numFmtId="9" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function stockSheet(u,mo,nd,days){var U=S.U[u],rd=days.filter(function(d){return U.counts[d]});if(!rd.length)return null;var y=mo.slice(0,4),m=+mo.slice(5,7),
+ H=['No','Drug','Unit','Min','Beginning','Received','Transfer in','Out','Closing','Days counted','Avg daily out','Days of stock left'],rows=[[{v:u+' - monthly stock report',s:5}],['Gandhi Memorial Hospital  |  '+MN[m-1]+' '+y],[],H.concat(days.map(function(d,i){return i+1})).map(function(h){return{v:h,s:1}})];
+ var DR=S.base;DR.forEach(function(d,i){var rr=5+i,first=U.counts[rd[0]][i],last=U.counts[rd[rd.length-1]][i],b=0,R=0,T=0,O=0,dc=0,cl=0;
+  rd.forEach(function(k){var e=U.counts[k][i];if(e){dc++;R+=e.r||0;T+=e.t||0;O+=e.u||0}});
+  if(first)b=first.b!=null?first.b:(first.v-(first.r||0)-(first.t||0)+(first.u||0));if(last)cl=last.v;
+  var av=dc?O/dc:0,dlf=av?cl/av:'';
+  var row=[i+1,d.n,d.u,d.m,b,R,T,O,cl,dc,{v:av,f:'IFERROR(H'+rr+'/J'+rr+',0)'},{v:dlf,f:'IFERROR(I'+rr+'/K'+rr+',"")'}];
+  days.forEach(function(k){var e=U.counts[k]&&U.counts[k][i];row.push(e?e.v:null)});rows.push(row)});
+ var n=DR.length,tr=5+n;rows.push([null,{v:'TOTAL',s:4},null,null,null,{v:0,s:4,f:'SUM(F5:F'+(tr-1)+')'},{v:0,s:4,f:'SUM(G5:G'+(tr-1)+')'},{v:0,s:4,f:'SUM(H5:H'+(tr-1)+')'}]);
+ var tot=[5,6,7].map(function(c){var t=0;for(var i=4;i<4+n;i++)t+=rows[i][c]||0;return t});rows[rows.length-1][5].v=tot[0];rows[rows.length-1][6].v=tot[1];rows[rows.length-1][7].v=tot[2];
+ return{name:u,rows:rows,w:[5,30,10,8,11,11,11,9,10,9,11,12].concat(days.map(function(){return 6})),fx:2,fy:4}}
+function sbSheet(u,mo,nd,days){var U=S.U[u],rd=days.filter(function(d){return U.sb&&U.sb[d]});if(!rd.length)return null;var y=mo.slice(0,4),m=+mo.slice(5,7),
+ H=['Section','Item'].concat(days.map(function(d,i){return i+1}),['Days Yes','Days recorded','% Yes','Monthly total']),rows=[[{v:'Clinical Pharmacy SBFR - monthly performance report',s:5}],['Gandhi Memorial Hospital  |  '+MN[m-1]+' '+y],[],H.map(function(h){return{v:h,s:1}})],
+ c0=xc(2),c1=xc(1+nd),yc=2+nd;
+ SBS.forEach(function(sc){sc.i.forEach(function(q){(q[2]?q[2].map(function(z){return[q[0]+'_'+z,q[1]+' - '+z]}):[[q[0],q[1]]]).forEach(function(it){var rr=rows.length+1,row=[sc.t,it[1]],yes=0,rc=0;
+  days.forEach(function(d){var rec=U.sb[d];if(rec){rc++;var v=(rec.y&&rec.y[it[0]])?1:0;yes+=v;row.push({v:v,s:v?3:2})}else row.push(null)});
+  row.push({v:yes,f:'SUM('+c0+rr+':'+c1+rr+')'},{v:rc,f:'COUNT('+c0+rr+':'+c1+rr+')'},{v:rc?yes/rc:0,s:8,f:'IFERROR('+xc(yc)+rr+'/'+xc(yc+1)+rr+',0)'});rows.push(row)})})});
+ rows.push([]);
+ SBN.forEach(function(g){g[1].forEach(function(q){var rr=rows.length+1,row=[g[0],q[1]],t=0;days.forEach(function(d){var rec=U.sb[d];if(rec){var v=(rec.n&&rec.n[q[0]])||0;t+=v;row.push(v)}else row.push(null)});row.push(null,null,null,{v:t,s:4,f:'SUM('+c0+rr+':'+c1+rr+')'});rows.push(row)})});
+ rows.push([]);var cb=['Checked by',''];days.forEach(function(d){var rec=U.sb[d];cb.push(rec?(rec.by||''):null)});rows.push(cb);
+ return{name:u,rows:rows,w:[22,60].concat(days.map(function(){return 6}),[10,12,8,12]),fx:2,fy:4}}
+function mkXlsx(mo){var nd=new Date(+mo.slice(0,4),+mo.slice(5,7),0).getDate(),days=[];for(var d=1;d<=nd;d++)days.push(mo+'-'+(d<10?'0':'')+d);
+ var sh=[];UNITS.forEach(function(u){if(!S.U[u])return;var x=u===SB?sbSheet(u,mo,nd,days):stockSheet(u,mo,nd,days);if(x)sh.push(x)});
+ if(!sh.length)return null;
+ var f=[['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sh.map(function(x,i){return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'}).join('')+'</Types>'],
+ ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sh.map(function(x,i){return '<sheet name="'+xe(x.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'}).join('')+'</sheets><calcPr fullCalcOnLoad="1"/></workbook>'],
+ ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sh.map(function(x,i){return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'}).join('')+'<Relationship Id="rId'+(sh.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+ ['xl/styles.xml',XST]];sh.forEach(function(x,i){f.push(['xl/worksheets/sheet'+(i+1)+'.xml',xsheet(x)])});return zip(f)}
+function xlsxGo(){var mo=$('mm').value;if(!mo){say('mxm','Choose a month first.',1);return}var u8=mkXlsx(mo);if(!u8){say('mxm','No saved data for '+mo+' on this phone.',1);return}
+ var b=new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),f=new File([b],'GMH-Pharmacy-Monthly-Report-'+mo+'.xlsx',{type:b.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'GMH monthly report '+mo}).then(function(){say('mxm','Shared.')},function(e){if(e&&e.name!=='AbortError')say('mxm','Share failed.',1)});return}
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();say('mxm','Excel file downloaded: '+f.name)}
+$('mx').onclick=xlsxGo;$('mm').value=iso(new Date()).slice(0,7);
+
+var SH={o1:'Attendance',o2:'Cleanliness',o3:'Fridge storage',o4:'Narcotics cabinet',o5:'Labels available',o6:'Emergency drugs',d1:'Bin card OPD',d2:'Bin card ER',d3:'Bin card OR',d4:'APTS registers',d5:'Narcotic register',d6:'Rx completeness',d7:'Audit OPD',d8:'Audit ER',d9:'Audit OR',d10:'Irrational use noted',d11:'DTP recorded',d12:'MDT round',c1:'All meds received',c2:'How-to-take info',c3:'Label given',r1:'Med profile sheet',r2:'Progress note',r3:'Med reconciliation',r4:'DTP + intervention'},
+SN={pa:'New admitted with meds',ps:'Got clinical service',p1:'OPD prescriptions',p2:'ER prescriptions',p3:'OR prescriptions',p4:'MgSO4 dispensed',p5:'Anti-D dispensed',t1:'Needs add. drug',t2:'Unnecessary drug',t3:'Ineffective drug',t4:'Adverse reaction',t5:'Dose too high',t6:'Dose too low',t7:'Noncompliance'};
+function sbOne(cb){var W=1080,F='system-ui,sans-serif',HD=116,x=document.createElement('canvas').getContext('2d'),all=sbRows(),yes=all.filter(function(r){return sbc.y[r[0]]}).length,no=all.length-yes,pc=all.length?Math.round(yes*100/all.length):0,B=[],dt=$('sbd').value,by=$('sbby').value.trim()||'Unnamed';
+ function short(k){var i=k.indexOf('_'),b=i>0?k.slice(0,i):k;return(SH[b]||b)+(i>0?' '+k.slice(i+1):'')}
+ B.push({h:150,d:function(c,y){[[yes+' Yes','#e3f4ea','#1e7a46'],[no+' No','#fde7e5','#b3261e'],[pc+'%','#fdf0d5','#9a5b00']].forEach(function(b,i){c.fillStyle=b[1];c.fillRect(48+i*332,y+22,308,104);c.fillStyle=b[2];c.font='bold 52px '+F;c.textAlign='center';c.fillText(b[0],48+i*332+154,y+92);c.textAlign='left'})}});
+ SBS.forEach(function(sc){var ks=[],nd=[],dn=[];sc.i.forEach(function(q){(q[2]?q[2].map(function(z){return q[0]+'_'+z}):[q[0]]).forEach(function(k){ks.push(k);(sbc.y[k]?dn:nd).push(short(k))})});var ok=dn.length;
+  x.font='28px '+F;var L=[];if(dn.length)sbWrap(x,'Done: '+dn.join(', '),W-96).forEach(function(l){L.push([l,'#1e7a46'])});if(nd.length)sbWrap(x,'Need improvement: '+nd.join(', '),W-96).forEach(function(l){L.push([l,'#b3261e'])});var h=76+L.length*38+14;
+  B.push({h:h,d:function(c,y){c.fillStyle='#0f7a68';c.fillRect(0,y,W,64);c.fillStyle='#fff';c.font='bold 32px '+F;c.fillText(sc.t,48,y+43);var all2=!nd.length;c.fillStyle=all2?'#e3f4ea':(ok*2<ks.length?'#fde7e5':'#fdf0d5');c.fillRect(W-208,y+8,160,48);c.fillStyle=all2?'#1e7a46':(ok*2<ks.length?'#b3261e':'#9a5b00');c.font='bold 30px '+F;c.textAlign='center';c.fillText(ok+' / '+ks.length,W-128,y+43);c.textAlign='left';c.font='28px '+F;L.forEach(function(l,i){c.fillStyle=l[1];c.fillText(l[0],48,y+104+i*38)})}})});
+ var left=['pa','ps','p1','p2','p3','p4','p5'],right=['t1','t2','t3','t4','t5','t6','t7'];
+ B.push({h:60+7*54+12,d:function(c,y){c.fillStyle='#0f7a68';c.fillRect(0,y,W,52);c.fillStyle='#fff';c.font='bold 30px '+F;c.fillText('Patients and totals',48,y+36);c.fillText('DTP found',572,y+36);
+  [left,right].forEach(function(col,ci){var ox=ci?572:48,w=ci?460:476;col.forEach(function(k,i){var yy=y+60+i*54;c.fillStyle=i%2?'#fff':'#eef4f2';c.fillRect(ox-12,yy,w+24,54);c.fillStyle='#16302b';c.font='27px '+F;c.fillText(SN[k],ox,yy+37);c.font='bold 30px '+F;c.textAlign='right';c.fillText(String(sbc.n[k]||0),ox+w,yy+38);c.textAlign='left'})})}});
+ var rm=[];SBS.forEach(function(sc,si){if(sbc.rm[si])rm.push(sc.t+': '+sbc.rm[si])});
+ if(rm.length){x.font='italic 27px '+F;var R=sbWrap(x,'Remarks - '+rm.join('; '),W-96),rh=R.length*36+24;B.push({h:rh+8,d:function(c,y){c.fillStyle='#fdf0d5';c.fillRect(0,y+4,W,rh);c.fillStyle='#9a5b00';c.font='italic 27px '+F;R.forEach(function(l,i){c.fillText(l,48,y+38+i*36)})}})}
+ var H=HD+B.reduce(function(a,b){return a+b.h},0)+46,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');g.fillStyle='#f3f7f6';g.fillRect(0,0,W,H);g.fillStyle='#0f7a68';g.fillRect(0,0,W,HD);g.fillStyle='#fff';g.font='bold 42px '+F;g.fillText('Clinical Pharmacy SBFR',48,56);g.font='28px '+F;g.fillText('GMH  |  '+dl(dt)+'  |  Checked by: '+by,48,98);
+ var yy=HD;B.forEach(function(b){b.d(g,yy);yy+=b.h});g.fillStyle='#5b7570';g.font='22px '+F;g.fillText('GMH Pharmacy Daily Report - compiled summary',48,H-16);c.toBlob(function(b){cb([b])},'image/png')}
+
+/* ---- online sync (shared db) ---- */
+var DBR=null,LAST={},PEND={},LOC=['lastUnit','lastRole','by'];
+function dkeys(){var k=['main'];UNITS.forEach(function(u,i){k.push('u'+i)});return k}
+function dval(k){if(k==='main'){var o={};for(var x in S)if(x!=='counts'&&x!=='saved'&&x!=='drugs'&&x!=='U'&&LOC.indexOf(x)<0)o[x]=S[x];return o}
+ var u=UNITS[+k.slice(1)];return S.U[u]||null}
+function setSyn(t,bad){var e=$('syn');if(e){e.textContent=t;e.style.color=bad?'var(--out)':'var(--ok)'}}
+var FB_URL='https://gmh-pharmacy-default-rtdb.firebaseio.com';
+function fbu(k){return FB_URL.replace(/\/+$/,'')+'/gmh/'+k+'.json'}
+window.push=function(){if(!DBR)return;dkeys().forEach(function(k){var v=dval(k);if(!v)return;var str=JSON.stringify(v);if(LAST[k]===str)return;PEND[k]=1;LAST[k]=str;
+ fetch(fbu(k),{method:'PUT',body:JSON.stringify({j:str})}).then(function(r){if(!r.ok)throw 0;delete PEND[k];setSyn('● Online · synced '+tm(Date.now()))}).catch(function(){delete PEND[k];delete LAST[k];setSyn('● Not synced - check internet',1)})})};
+function applyRemote(k,d){if(PEND[k])return;var str=JSON.stringify(d);if(LAST[k]===str)return;LAST[k]=str;
+ if(k==='main'){for(var x in d)S[x]=d[x]}else{var u=UNITS[+k.slice(1)];S.U[u]=d}
+ try{localStorage.setItem(KEY,ser())}catch(e){}
+ mig();setUnit(UN||UNITS[0]);home();if(!$('count').classList.contains('on'))form();setSyn('● Online · updated '+tm(Date.now()))}
+function renderUsers(){var u=$('ul');if(!u)return;var ks=Object.keys(S.users||{}).sort();u.innerHTML=ks.length?ks.map(function(k){return '<div class="hsr"><div class="nm">'+esc(k)+'</div><button type="button" class="btn alt" style="width:auto;margin:0;padding:8px 14px" data-ru="'+esc(k)+'">Reset</button></div>'}).join(''):'<div class="t" style="margin-top:6px">No staff accounts yet.</div>'}
+document.addEventListener('click',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-ru');if(k&&ROLE==='head'){delete S.users[k];persist();renderUsers();say('spm','Reset '+k+'. They create a new password at next login.')}});
+function hstat(){renderUsers();var h=$('hs');if(!h||ROLE!=='head'){if(h)h.innerHTML='';return}var td=iso(new Date());
+ h.innerHTML='<div class="card"><div class="nm" style="margin-bottom:4px">All units today</div>'+UNITS.map(function(u){var U=S.U[u]||{},ok=false,txt='';
+  if(u===SB){var t=U.sb&&U.sb[td];ok=!!t;txt=ok?('Checklist saved today'+(U.sbt?' at '+tm(U.sbt):'')):'Not done today'}
+  else{var sv=(U.saved||{})[td];ok=!!sv;if(ok)txt='Updated today at '+tm(sv);else{var ks=Object.keys(U.saved||{}).sort();txt=ks.length?'Last update: '+dl(ks[ks.length-1]):'Never counted'}}
+  return '<div class="hsr"><div><div class="nm">'+esc(u)+'</div><div class="t">'+esc(txt)+(ok&&U.by?' · '+esc(U.by):'')+'</div></div><span class="pill '+(ok?'ok':'out')+'">'+(ok?'Updated':'Missing')+'</span></div>'}).join('')+'</div>'}
+function poll(){if(!DBR)return;var ks=dkeys(),first=!window._pd;Promise.all(ks.map(function(k){return fetch(fbu(k)+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&d.j)applyRemote(k,JSON.parse(d.j))})})).then(function(){if(first){window._pd=1;push()}setSyn('● Online · checked '+tm(Date.now()))}).catch(function(){setSyn('● Offline - check internet',1)})}
+if(FB_URL.indexOf('http')!==0){setSyn('● Not set up yet (this phone only)',1)}else{DBR=true;poll();setInterval(poll,10000);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});window.addEventListener('online',poll)}
+</script></body></html>
